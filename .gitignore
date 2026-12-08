@@ -1,0 +1,9 @@
+/build/
+/qverify-out/
+/.env
+/.env.*
+__pycache__/
+*.pyc
+# QNX installers and SDK files never belong in the repository
+*.run
+/qnx-setup-*

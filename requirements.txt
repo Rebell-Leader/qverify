@@ -1,0 +1,4 @@
+# Host side of qverify. onnxruntime must match the target's version (QNX ships 1.24.4).
+numpy
+onnx
+onnxruntime==1.24.4

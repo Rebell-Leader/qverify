@@ -1,0 +1,94 @@
+#!/usr/bin/env bash
+# Host-side helper for the QNX SDP 8.0 dev container. See devenv/README.md.
+#
+#   devenv/qnxdev build    build the image (QEMU 10 compiled from source, a few minutes)
+#   devenv/qnxdev up       start the long-running container
+#   devenv/qnxdev shell    open a shell as the 'dev' user (starts the container if needed)
+#   devenv/qnxdev root     open a root shell (debugging only)
+#   devenv/qnxdev status   show the container, bridge and DHCP leases
+#   devenv/qnxdev down     stop and remove the container (the home volume is kept)
+#   devenv/qnxdev uninstall print the commands that remove everything
+set -euo pipefail
+
+HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+WORKSPACE=$(cd "$HERE/.." && pwd)
+IMAGE=${QNX_DEVENV_IMAGE:-qnx-devenv:24.04}
+NAME=${QNX_DEVENV_NAME:-qnxdev}
+HOME_DIR=${QNX_DEVENV_HOME:-$HOME/qnx-devenv/home}
+
+running() { [ "$(docker inspect -f '{{.State.Running}}' "$NAME" 2>/dev/null)" = "true" ]; }
+
+cmd_build() {
+    docker build \
+        --build-arg USER_UID="$(id -u)" --build-arg USER_GID="$(id -g)" \
+        -t "$IMAGE" "$HERE"
+}
+
+cmd_up() {
+    if running; then echo "$NAME is already running"; return; fi
+    docker rm -f "$NAME" >/dev/null 2>&1 || true
+    mkdir -p "$HOME_DIR"
+    local args=(
+        -d --init --name "$NAME" --hostname qnxdev
+        --device /dev/kvm --device /dev/net/tun
+        --cap-add NET_ADMIN --sysctl net.ipv4.ip_forward=1
+        --group-add "$(stat -c %g /dev/kvm)"
+        -v "$HOME_DIR:/home/dev"
+        -v "$WORKSPACE:/work"
+        -e TERM="${TERM:-xterm-256color}"
+        -e QNX_GUEST_INTERNET="${QNX_GUEST_INTERNET:-0}"
+    )
+    # X11/XWayland for the QNX Software Center GUI and the QEMU window.
+    if [ -n "${DISPLAY:-}" ] && [ -d /tmp/.X11-unix ]; then
+        args+=(-e DISPLAY="$DISPLAY" -e NO_AT_BRIDGE=1 -v /tmp/.X11-unix:/tmp/.X11-unix:ro)
+        if [ -n "${XAUTHORITY:-}" ] && [ -f "$XAUTHORITY" ]; then
+            args+=(-e XAUTHORITY=/tmp/.Xauthority -v "$XAUTHORITY:/tmp/.Xauthority:ro")
+        fi
+    fi
+    docker run "${args[@]}" "$IMAGE" >/dev/null
+    echo "Started $NAME. Home volume: $HOME_DIR. Workspace: /work"
+}
+
+cmd_shell() {
+    running || cmd_up
+    exec docker exec -it -u dev -w /work "$NAME" bash -l
+}
+
+cmd_root() {
+    running || cmd_up
+    exec docker exec -it -u root "$NAME" bash
+}
+
+cmd_status() {
+    docker ps -a --filter "name=^${NAME}$" --format '{{.Names}}  {{.Status}}  {{.Image}}'
+    if running; then
+        docker exec "$NAME" ip -br addr show virbr0 || true
+        docker exec "$NAME" sh -c 'cat /run/dnsmasq-virbr0.leases 2>/dev/null || true'
+    fi
+}
+
+cmd_down() {
+    docker rm -f "$NAME" >/dev/null 2>&1 && echo "Removed container $NAME" || echo "No container $NAME"
+}
+
+cmd_uninstall() {
+    cat <<EOF
+Everything this dev environment created on the host:
+  docker rm -f $NAME
+  docker rmi $IMAGE
+  docker builder prune        # optional: drop the build cache
+  rm -rf $(dirname "$HOME_DIR")   # QNX Software Center, SDP 8.0, target images, license files
+No host packages, bridges, firewall rules or system config files were changed.
+EOF
+}
+
+case "${1:-shell}" in
+    build) cmd_build ;;
+    up) cmd_up ;;
+    shell) cmd_shell ;;
+    root) cmd_root ;;
+    status) cmd_status ;;
+    down) cmd_down ;;
+    uninstall) cmd_uninstall ;;
+    *) sed -n '2,12p' "$0"; exit 2 ;;
+esac

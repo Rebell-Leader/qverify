@@ -1,0 +1,642 @@
+{
+  "case": "bundle",
+  "rc": 0,
+  "checks": {
+    "loader": {
+      "pass": true,
+      "optional_not_found": [],
+      "missing": [],
+      "other_load_errors": [
+        "libs: searchpath:2485:$ORIGIN/libc++.so.1: failed (-2)",
+        "libs: searchpath:2485:$ORIGIN/libc++abi.so.1: failed (-2)",
+        "libs: searchpath:2485:$ORIGIN/libiconv.so.2: failed (-2)",
+        "libs: searchpath:2485:$ORIGIN/libicuuc.so.76: failed (-2)",
+        "libs: searchpath:2485:$ORIGIN/libm.so.3: failed (-2)",
+        "libs: searchpath:2485:$ORIGIN/libregex.so.1: failed (-2)",
+        "libs: searchpath:2485:$ORIGIN/libunwind.so.1: failed (-2)",
+        "libs: searchpath:2485:$ORIGIN/libz.so.1: failed (-2)",
+        "libs: searchpath:2485:/proc/boot/libc++.so.1: failed (-2)",
+        "libs: searchpath:2485:/proc/boot/libc++abi.so.1: failed (-2)"
+      ],
+      "preflight_missing": []
+    },
+    "run": {
+      "pass": true,
+      "rc": 0,
+      "errors": [],
+      "target_onnxruntime": "1.24.4"
+    },
+    "provenance": {
+      "pass": true,
+      "loaded": 98,
+      "bytes_unverified": [],
+      "from_bundle": 86,
+      "from_image": 12,
+      "strays": [],
+      "bundled_but_not_loaded": [],
+      "image_libraries": [
+        {
+          "soname": "libc++.so.1",
+          "path": "/usr/lib/libc++.so.1.0",
+          "sha256": "fb909cb74ba97515478fcbb10096490bc8d2398e31d144bf970162e9298ca827",
+          "package": "libc++-22.1.8_p0-r0",
+          "license": "Apache-2.0",
+          "match": "target apk database",
+          "store_candidate": "libc++-22.1.8_p0-r1"
+        },
+        {
+          "soname": "libc++abi.so.1",
+          "path": "/usr/lib/libc++abi.so.1.0",
+          "sha256": "fa181988b8b32cbcbc3b48edd83fedab66d28c72bb9ea01fb8dc0e691c9e5b60",
+          "package": "libc++-22.1.8_p0-r0",
+          "license": "Apache-2.0",
+          "match": "target apk database",
+          "store_candidate": "libc++-22.1.8_p0-r1"
+        },
+        {
+          "soname": "libc.so.6",
+          "path": "/proc/boot/libc.so.6",
+          "sha256": "b2523878344e0a52c6f4cbf22d1ac24b7576bdb635d91799186000a3027a0ec3",
+          "package": null,
+          "license": null,
+          "match": "not apk-managed; no store candidate"
+        },
+        {
+          "soname": "libcatalog.so.1",
+          "path": "/usr/lib/libcatalog.so.1",
+          "sha256": "09613ccd54041a9a91cb74e25b770a34ebeffa8993fe5b9db0b8b750038cf92f",
+          "package": "qnx-microkernel-8.0.5-r1",
+          "license": "UNKNOWN",
+          "match": "target apk database"
+        },
+        {
+          "soname": "libgcc_s.so.1",
+          "path": "/proc/boot/libgcc_s.so.1",
+          "sha256": "fedc96ab803c894f35915feba8af5ad45206c8dd8c5505756d1e0f912001f2cb",
+          "package": null,
+          "license": null,
+          "match": "not apk-managed; no store candidate"
+        },
+        {
+          "soname": "libiconv.so.2",
+          "path": "/usr/lib/libiconv.so.2.7.0",
+          "sha256": "d3edadeb4389805f2d9b960ae951ca3ea38a347cf970dde84715953d9cc9f036",
+          "package": "libiconv-1.18-r0",
+          "license": "GPL-3.0-only LGPL-2.1-only",
+          "match": "target apk database"
+        },
+        {
+          "soname": "libicudata.so.76",
+          "path": "/usr/lib/libicudata.so.76",
+          "sha256": "6d9862b946fa8fc28b92dae13afe65e51593dbc754a5942f5f0d92be8f0782a0",
+          "package": "icu-libs-76.1-r7",
+          "license": "ICU",
+          "match": "target apk database"
+        },
+        {
+          "soname": "libicuuc.so.76",
+          "path": "/usr/lib/libicuuc.so.76",
+          "sha256": "bb037bca3d43cb0e2939ddf1bfa069dc56d4fbd9b22710fd2bdd712626ae57b9",
+          "package": "icu-libs-76.1-r7",
+          "license": "ICU",
+          "match": "target apk database"
+        },
+        {
+          "soname": "libm.so.3",
+          "path": "/proc/boot/libm.so.3",
+          "sha256": "f9f2c1fb4e55fb23c83684373d6fef43458016f38f4854a7fc9e6db4cf675e65",
+          "package": null,
+          "license": null,
+          "match": "not apk-managed; no store candidate"
+        },
+        {
+          "soname": "libregex.so.1",
+          "path": "/proc/boot/libregex.so.1",
+          "sha256": "5273ac58883da48f49f41d98e02a34a2576f013cffbaa7352b0506b9257023d1",
+          "package": null,
+          "license": null,
+          "match": "not apk-managed; no store candidate"
+        },
+        {
+          "soname": "libunwind.so.1",
+          "path": "/usr/lib/libunwind.so.1.0",
+          "sha256": "7897b3308c0afcd1ddefe1961e2cadbe29c834c50a04e2295e2fe087e50d00d1",
+          "package": "libunwind-22.1.8_p0-r0",
+          "license": "Apache-2.0",
+          "match": "target apk database",
+          "store_candidate": "libunwind-22.1.8_p0-r1"
+        },
+        {
+          "soname": "libz.so.1",
+          "path": "/usr/lib/libz.so.1.3.1.zlib-ng",
+          "sha256": "45526afd558076b5de8d8d438d7096dd6817413b271115a1edcbe3c3f2fea445",
+          "package": "zlib-ng-2.2.5-r0",
+          "license": "Zlib",
+          "match": "target apk database"
+        }
+      ]
+    },
+    "parity": {
+      "pass": true,
+      "max_abs_diff": 0.0,
+      "atol": 1e-05,
+      "rtol": 0.0001,
+      "mismatched_outputs": []
+    },
+    "quantized_execution": {
+      "applicable": true,
+      "declared_ops": [
+        "DequantizeLinear",
+        "QuantizeLinear"
+      ],
+      "profile": "prof_2026-12-08_11-43-05.json",
+      "counting": "distinct executed nodes",
+      "integer_kernels": {},
+      "float_heavy_kernels": {
+        "Conv": 2,
+        "Gemm": 1
+      },
+      "unwrapped_compute_nodes": 0,
+      "fell_back_nodes": [],
+      "pass": false,
+      "reason": "no integer kernels executed: the quantized model ran as float math"
+    },
+    "license_policy": {
+      "pass": true,
+      "deny": [],
+      "flags": [],
+      "packages": [
+        {
+          "package": "abseil-cpp-base-20250814.1-r0",
+          "license": "Apache-2.0",
+          "source": "bundle"
+        },
+        {
+          "package": "abseil-cpp-city-20250814.1-r0",
+          "license": "Apache-2.0",
+          "source": "bundle"
+        },
+        {
+          "package": "abseil-cpp-civil-time-20250814.1-r0",
+          "license": "Apache-2.0",
+          "source": "bundle"
+        },
+        {
+          "package": "abseil-cpp-cord-20250814.1-r0",
+          "license": "Apache-2.0",
+          "source": "bundle"
+        },
+        {
+          "package": "abseil-cpp-cord-internal-20250814.1-r0",
+          "license": "Apache-2.0",
+          "source": "bundle"
+        },
+        {
+          "package": "abseil-cpp-cordz-functions-20250814.1-r0",
+          "license": "Apache-2.0",
+          "source": "bundle"
+        },
+        {
+          "package": "abseil-cpp-cordz-handle-20250814.1-r0",
+          "license": "Apache-2.0",
+          "source": "bundle"
+        },
+        {
+          "package": "abseil-cpp-cordz-info-20250814.1-r0",
+          "license": "Apache-2.0",
+          "source": "bundle"
+        },
+        {
+          "package": "abseil-cpp-crc-cord-state-20250814.1-r0",
+          "license": "Apache-2.0",
+          "source": "bundle"
+        },
+        {
+          "package": "abseil-cpp-crc-cpu-detect-20250814.1-r0",
+          "license": "Apache-2.0",
+          "source": "bundle"
+        },
+        {
+          "package": "abseil-cpp-crc-internal-20250814.1-r0",
+          "license": "Apache-2.0",
+          "source": "bundle"
+        },
+        {
+          "package": "abseil-cpp-crc32c-20250814.1-r0",
+          "license": "Apache-2.0",
+          "source": "bundle"
+        },
+        {
+          "package": "abseil-cpp-debugging-internal-20250814.1-r0",
+          "license": "Apache-2.0",
+          "source": "bundle"
+        },
+        {
+          "package": "abseil-cpp-decode-rust-punycode-20250814.1-r0",
+          "license": "Apache-2.0",
+          "source": "bundle"
+        },
+        {
+          "package": "abseil-cpp-demangle-internal-20250814.1-r0",
+          "license": "Apache-2.0",
+          "source": "bundle"
+        },
+        {
+          "package": "abseil-cpp-demangle-rust-20250814.1-r0",
+          "license": "Apache-2.0",
+          "source": "bundle"
+        },
+        {
+          "package": "abseil-cpp-die-if-null-20250814.1-r0",
+          "license": "Apache-2.0",
+          "source": "bundle"
+        },
+        {
+          "package": "abseil-cpp-examine-stack-20250814.1-r0",
+          "license": "Apache-2.0",
+          "source": "bundle"
+        },
+        {
+          "package": "abseil-cpp-exponential-biased-20250814.1-r0",
+          "license": "Apache-2.0",
+          "source": "bundle"
+        },
+        {
+          "package": "abseil-cpp-flags-commandlineflag-20250814.1-r0",
+          "license": "Apache-2.0",
+          "source": "bundle"
+        },
+        {
+          "package": "abseil-cpp-flags-commandlineflag-internal-20250814.1-r0",
+          "license": "Apache-2.0",
+          "source": "bundle"
+        },
+        {
+          "package": "abseil-cpp-flags-config-20250814.1-r0",
+          "license": "Apache-2.0",
+          "source": "bundle"
+        },
+        {
+          "package": "abseil-cpp-flags-internal-20250814.1-r0",
+          "license": "Apache-2.0",
+          "source": "bundle"
+        },
+        {
+          "package": "abseil-cpp-flags-marshalling-20250814.1-r0",
+          "license": "Apache-2.0",
+          "source": "bundle"
+        },
+        {
+          "package": "abseil-cpp-flags-private-handle-accessor-20250814.1-r0",
+          "license": "Apache-2.0",
+          "source": "bundle"
+        },
+        {
+          "package": "abseil-cpp-flags-program-name-20250814.1-r0",
+          "license": "Apache-2.0",
+          "source": "bundle"
+        },
+        {
+          "package": "abseil-cpp-flags-reflection-20250814.1-r0",
+          "license": "Apache-2.0",
+          "source": "bundle"
+        },
+        {
+          "package": "abseil-cpp-graphcycles-internal-20250814.1-r0",
+          "license": "Apache-2.0",
+          "source": "bundle"
+        },
+        {
+          "package": "abseil-cpp-hash-20250814.1-r0",
+          "license": "Apache-2.0",
+          "source": "bundle"
+        },
+        {
+          "package": "abseil-cpp-hashtablez-sampler-20250814.1-r0",
+          "license": "Apache-2.0",
+          "source": "bundle"
+        },
+        {
+          "package": "abseil-cpp-int128-20250814.1-r0",
+          "license": "Apache-2.0",
+          "source": "bundle"
+        },
+        {
+          "package": "abseil-cpp-kernel-timeout-internal-20250814.1-r0",
+          "license": "Apache-2.0",
+          "source": "bundle"
+        },
+        {
+          "package": "abseil-cpp-leak-check-20250814.1-r0",
+          "license": "Apache-2.0",
+          "source": "bundle"
+        },
+        {
+          "package": "abseil-cpp-log-entry-20250814.1-r0",
+          "license": "Apache-2.0",
+          "source": "bundle"
+        },
+        {
+          "package": "abseil-cpp-log-globals-20250814.1-r0",
+          "license": "Apache-2.0",
+          "source": "bundle"
+        },
+        {
+          "package": "abseil-cpp-log-initialize-20250814.1-r0",
+          "license": "Apache-2.0",
+          "source": "bundle"
+        },
+        {
+          "package": "abseil-cpp-log-internal-check-op-20250814.1-r0",
+          "license": "Apache-2.0",
+          "source": "bundle"
+        },
+        {
+          "package": "abseil-cpp-log-internal-conditions-20250814.1-r0",
+          "license": "Apache-2.0",
+          "source": "bundle"
+        },
+        {
+          "package": "abseil-cpp-log-internal-fnmatch-20250814.1-r0",
+          "license": "Apache-2.0",
+          "source": "bundle"
+        },
+        {
+          "package": "abseil-cpp-log-internal-format-20250814.1-r0",
+          "license": "Apache-2.0",
+          "source": "bundle"
+        },
+        {
+          "package": "abseil-cpp-log-internal-globals-20250814.1-r0",
+          "license": "Apache-2.0",
+          "source": "bundle"
+        },
+        {
+          "package": "abseil-cpp-log-internal-log-sink-set-20250814.1-r0",
+          "license": "Apache-2.0",
+          "source": "bundle"
+        },
+        {
+          "package": "abseil-cpp-log-internal-message-20250814.1-r0",
+          "license": "Apache-2.0",
+          "source": "bundle"
+        },
+        {
+          "package": "abseil-cpp-log-internal-nullguard-20250814.1-r0",
+          "license": "Apache-2.0",
+          "source": "bundle"
+        },
+        {
+          "package": "abseil-cpp-log-internal-proto-20250814.1-r0",
+          "license": "Apache-2.0",
+          "source": "bundle"
+        },
+        {
+          "package": "abseil-cpp-log-internal-structured-proto-20250814.1-r0",
+          "license": "Apache-2.0",
+          "source": "bundle"
+        },
+        {
+          "package": "abseil-cpp-log-severity-20250814.1-r0",
+          "license": "Apache-2.0",
+          "source": "bundle"
+        },
+        {
+          "package": "abseil-cpp-log-sink-20250814.1-r0",
+          "license": "Apache-2.0",
+          "source": "bundle"
+        },
+        {
+          "package": "abseil-cpp-malloc-internal-20250814.1-r0",
+          "license": "Apache-2.0",
+          "source": "bundle"
+        },
+        {
+          "package": "abseil-cpp-random-distributions-20250814.1-r0",
+          "license": "Apache-2.0",
+          "source": "bundle"
+        },
+        {
+          "package": "abseil-cpp-random-internal-entropy-pool-20250814.1-r0",
+          "license": "Apache-2.0",
+          "source": "bundle"
+        },
+        {
+          "package": "abseil-cpp-random-internal-platform-20250814.1-r0",
+          "license": "Apache-2.0",
+          "source": "bundle"
+        },
+        {
+          "package": "abseil-cpp-random-internal-randen-20250814.1-r0",
+          "license": "Apache-2.0",
+          "source": "bundle"
+        },
+        {
+          "package": "abseil-cpp-random-internal-randen-hwaes-20250814.1-r0",
+          "license": "Apache-2.0",
+          "source": "bundle"
+        },
+        {
+          "package": "abseil-cpp-random-internal-randen-hwaes-impl-20250814.1-r0",
+          "license": "Apache-2.0",
+          "source": "bundle"
+        },
+        {
+          "package": "abseil-cpp-random-internal-randen-slow-20250814.1-r0",
+          "license": "Apache-2.0",
+          "source": "bundle"
+        },
+        {
+          "package": "abseil-cpp-random-internal-seed-material-20250814.1-r0",
+          "license": "Apache-2.0",
+          "source": "bundle"
+        },
+        {
+          "package": "abseil-cpp-random-seed-gen-exception-20250814.1-r0",
+          "license": "Apache-2.0",
+          "source": "bundle"
+        },
+        {
+          "package": "abseil-cpp-random-seed-sequences-20250814.1-r0",
+          "license": "Apache-2.0",
+          "source": "bundle"
+        },
+        {
+          "package": "abseil-cpp-raw-hash-set-20250814.1-r0",
+          "license": "Apache-2.0",
+          "source": "bundle"
+        },
+        {
+          "package": "abseil-cpp-raw-logging-internal-20250814.1-r0",
+          "license": "Apache-2.0",
+          "source": "bundle"
+        },
+        {
+          "package": "abseil-cpp-spinlock-wait-20250814.1-r0",
+          "license": "Apache-2.0",
+          "source": "bundle"
+        },
+        {
+          "package": "abseil-cpp-stacktrace-20250814.1-r0",
+          "license": "Apache-2.0",
+          "source": "bundle"
+        },
+        {
+          "package": "abseil-cpp-status-20250814.1-r0",
+          "license": "Apache-2.0",
+          "source": "bundle"
+        },
+        {
+          "package": "abseil-cpp-statusor-20250814.1-r0",
+          "license": "Apache-2.0",
+          "source": "bundle"
+        },
+        {
+          "package": "abseil-cpp-str-format-internal-20250814.1-r0",
+          "license": "Apache-2.0",
+          "source": "bundle"
+        },
+        {
+          "package": "abseil-cpp-strerror-20250814.1-r0",
+          "license": "Apache-2.0",
+          "source": "bundle"
+        },
+        {
+          "package": "abseil-cpp-string-view-20250814.1-r0",
+          "license": "Apache-2.0",
+          "source": "bundle"
+        },
+        {
+          "package": "abseil-cpp-strings-20250814.1-r0",
+          "license": "Apache-2.0",
+          "source": "bundle"
+        },
+        {
+          "package": "abseil-cpp-strings-internal-20250814.1-r0",
+          "license": "Apache-2.0",
+          "source": "bundle"
+        },
+        {
+          "package": "abseil-cpp-symbolize-20250814.1-r0",
+          "license": "Apache-2.0",
+          "source": "bundle"
+        },
+        {
+          "package": "abseil-cpp-synchronization-20250814.1-r0",
+          "license": "Apache-2.0",
+          "source": "bundle"
+        },
+        {
+          "package": "abseil-cpp-throw-delegate-20250814.1-r0",
+          "license": "Apache-2.0",
+          "source": "bundle"
+        },
+        {
+          "package": "abseil-cpp-time-20250814.1-r0",
+          "license": "Apache-2.0",
+          "source": "bundle"
+        },
+        {
+          "package": "abseil-cpp-time-zone-20250814.1-r0",
+          "license": "Apache-2.0",
+          "source": "bundle"
+        },
+        {
+          "package": "abseil-cpp-tracing-internal-20250814.1-r0",
+          "license": "Apache-2.0",
+          "source": "bundle"
+        },
+        {
+          "package": "abseil-cpp-utf8-for-code-point-20250814.1-r0",
+          "license": "Apache-2.0",
+          "source": "bundle"
+        },
+        {
+          "package": "abseil-cpp-vlog-config-internal-20250814.1-r0",
+          "license": "Apache-2.0",
+          "source": "bundle"
+        },
+        {
+          "package": "flatbuffers-25.12.19-r0",
+          "license": "Apache-2.0",
+          "source": "bundle"
+        },
+        {
+          "package": "libprotobuf-31.1-r1",
+          "license": "BSD-3-Clause",
+          "source": "bundle"
+        },
+        {
+          "package": "libutf8-range-31.1-r1",
+          "license": "BSD-3-Clause",
+          "source": "bundle"
+        },
+        {
+          "package": "onnx-1.20.1-r0",
+          "license": "Apache-2.0",
+          "source": "bundle"
+        },
+        {
+          "package": "onnxruntime-1.24.4-r0",
+          "license": "MIT",
+          "source": "bundle"
+        },
+        {
+          "package": "re2-2025.11.05-r0",
+          "license": "BSD-3-Clause",
+          "source": "bundle"
+        },
+        {
+          "package": "libc++-22.1.8_p0-r0",
+          "license": "Apache-2.0",
+          "source": "image (target apk database)"
+        },
+        {
+          "package": "qnx-microkernel-8.0.5-r1",
+          "license": "UNKNOWN",
+          "source": "image (target apk database)"
+        },
+        {
+          "package": "libiconv-1.18-r0",
+          "license": "GPL-3.0-only LGPL-2.1-only",
+          "source": "image (target apk database)"
+        },
+        {
+          "package": "icu-libs-76.1-r7",
+          "license": "ICU",
+          "source": "image (target apk database)"
+        },
+        {
+          "package": "libunwind-22.1.8_p0-r0",
+          "license": "Apache-2.0",
+          "source": "image (target apk database)"
+        },
+        {
+          "package": "zlib-ng-2.2.5-r0",
+          "license": "Zlib",
+          "source": "image (target apk database)"
+        }
+      ],
+      "unidentified_image_libraries": [
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libm.so.3",
+        "libregex.so.1"
+      ]
+    },
+    "runtime_version": {
+      "pass": true,
+      "host_reference": "1.24.4",
+      "target": "1.24.4"
+    }
+  },
+  "footprint": {
+    "bundle_libs": 86,
+    "packages": 84,
+    "bytes": 27683384,
+    "libs_loaded": 98
+  },
+  "pass": false,
+  "opt": "disable",
+  "model": "/work/models/tiny_cnn_int8.onnx"
+}

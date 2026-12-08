@@ -1,0 +1,7 @@
+#!/bin/sh
+# Launcher: runs qverify with the project's Python environment.
+#   export PATH="$PWD/bin:$PATH"; qverify check --model M.onnx --random-inputs 0
+here=$(cd "$(dirname "$0")/.." && pwd)
+py=${QV_PY:-$HOME/qv-venv/bin/python}
+[ -x "$py" ] || py=python3
+exec "$py" "$here/qverify/qverify.py" "$@"
